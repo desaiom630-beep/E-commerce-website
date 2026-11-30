@@ -1,0 +1,106 @@
+.checkout-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1250;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(3, 5, 9, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.checkout-panel {
+  width: min(100%, 520px);
+  position: relative;
+  padding: 2.3rem;
+  border: 1px solid var(--border-color);
+  border-radius: 22px;
+  background: #171a21;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+}
+
+.checkout-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  color: var(--text-secondary);
+}
+
+.checkout-eyebrow {
+  color: var(--accent-cyan);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.checkout-panel h2 {
+  margin: 0.6rem 0;
+  font-size: 1.65rem;
+}
+
+.checkout-intro {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.checkout-intro strong {
+  color: var(--accent-cyan);
+}
+
+.checkout-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.checkout-form label {
+  display: grid;
+  gap: 0.45rem;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.checkout-form input {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.22);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.checkout-form input:focus {
+  outline: 1px solid var(--accent-cyan);
+}
+
+.checkout-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+}
+
+.checkout-place-order {
+  width: 100%;
+  padding: 0.9rem;
+  border-radius: 10px;
+  background: var(--accent-gradient);
+  color: white;
+  font-weight: 700;
+}
+
+.checkout-place-order:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.checkout-error {
+  color: #ff777e;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 480px) {
+  .checkout-panel {
+    padding: 2rem 1.3rem;
+  }
+}

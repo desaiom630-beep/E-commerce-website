@@ -1,11 +1,13 @@
 {
-  "homepage": "https://PrajaKaran.github.io/E-commerce-Product-Listing-Page",
+  "homepage": "https://desaiom630-beep.github.io/E-commerce-website",
   "name": "e-commerce-product-listing-page",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:api": "node --watch-path=server server/index.js",
+    "dev:all": "concurrently \"npm run dev:api\" \"npm run dev\"",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
@@ -13,7 +15,14 @@
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "concurrently": "^9.2.1",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "jsonwebtoken": "^9.0.2",
     "lucide-react": "^1.16.0",
+    "pg": "^8.16.3",
     "react": "^19.2.6",
     "react-dom": "^19.2.6"
   },

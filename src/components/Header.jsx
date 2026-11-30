@@ -1,7 +1,7 @@
-import { Search, ShoppingCart, User } from 'lucide-react';
+import { Search, ShoppingCart, ShieldCheck, User } from 'lucide-react';
 import './Header.css';
 
-export default function Header({ searchQuery, setSearchQuery, cartCount, onProfileClick, onCartClick }) {
+export default function Header({ searchQuery, setSearchQuery, cartCount, user, onProfileClick, onCartClick, onAdminClick }) {
   return (
     <header className="header">
       <div className="header-container">
@@ -23,8 +23,14 @@ export default function Header({ searchQuery, setSearchQuery, cartCount, onProfi
         </div>
 
         <div className="header-actions">
-          <button className="icon-btn" onClick={onProfileClick}>
-            <User size={24} />
+          {user?.role === 'admin' && (
+            <button className="header-admin-btn" onClick={onAdminClick}>
+              <ShieldCheck size={17} /> Admin
+            </button>
+          )}
+          <button className="icon-btn account-btn" onClick={onProfileClick} aria-label={user ? `Account: ${user.name}` : 'Sign in'}>
+            <User size={22} />
+            <span>{user ? user.name.split(' ')[0] : 'Sign in'}</span>
           </button>
           <button className="icon-btn cart-btn" onClick={onCartClick}>
             <ShoppingCart size={24} />

@@ -1,44 +1,31 @@
-# E-commerce Product Listing Page
+# NexusMart E-commerce
 
-This project is a React.js based E-commerce Product Listing Page built to demonstrate modern web development practices. It fulfills the core learning objectives of building a scalable and clean product interface.
+A React product catalog with an Express API and PostgreSQL persistence. Customers can search and filter the catalog, add items to a cart, register/sign in, and place cash-on-delivery orders. Admins can manage products and order status.
 
-## Concepts & Skills Demonstrated
+## Run locally
 
-### 1. Component Props
-The application is broken down into reusable components, relying heavily on **props** to pass data and state management functions down the tree:
-- **`ProductCard` (`src/components/ProductCard.jsx`)**: Accepts a `product` object as a prop and renders its specific details (image, price, rating, etc.). This makes the card highly reusable.
-- **`ProductGrid` (`src/components/ProductGrid.jsx`)**: Accepts an array of `products` as a prop and maps over them to render multiple `ProductCard` components.
-- **`FilterSidebar` & `Header`**: These components receive state values (like `searchQuery`, `activeCategory`) and their corresponding setter functions (like `setSearchQuery`, `setActiveCategory`) as props from `App.jsx`, allowing them to update the global filtering state.
+1. Install Node.js and PostgreSQL.
+2. Create a PostgreSQL database named `nexusmart`.
+3. Copy `.env.example` to `.env` and set `DATABASE_URL`, a random `JWT_SECRET` of at least 32 characters, and the admin email/password. The bootstrap admin password must be at least 12 characters.
+4. Install dependencies and run both servers:
 
-### 2. Filtering Logic
-The core filtering engine lives in **`src/App.jsx`**. 
-- It uses React's `useMemo` hook to efficiently calculate the `filteredProducts` array without unnecessary re-renders.
-- The logic combines multiple conditions:
-  - **Search**: Checks if the product name or category includes the search string.
-  - **Category Filter**: Checks if the product matches the selected category.
-  - **Price Range Filter**: Checks if the product's price falls between the selected min and max values.
-  - **Rating Filter**: Ensures the product rating is greater than or equal to the selected minimum rating.
-- Only products that pass *all* active conditions are passed down to the `ProductGrid`.
+   ```sh
+   npm install
+   npm run dev:all
+   ```
 
-### 3. UI Structuring
-The UI is strictly modularized for clean architecture:
-- **`App.jsx`**: Acts as the "Controller", managing state and overall layout.
-- **`Header.jsx`**: Manages the top navigation and search input.
-- **`FilterSidebar.jsx`**: Groups all filtering controls into a dedicated aside panel.
-- **`ProductGrid.jsx` & `ProductCard.jsx`**: Handle the presentation of the data.
-- **Styling (`CSS`)**: CSS is scoped to individual components (e.g., `Header.css`, `ProductCard.css`) to prevent global style conflicts and make maintenance easier.
+5. Open the Vite URL printed in the terminal (typically `http://localhost:5173/E-commerce-website/`).
 
-### 4. Responsive Design
-The application uses modern CSS techniques to adapt to any screen size:
-- **CSS Grid**: Used in `ProductGrid.css` (`grid-template-columns: repeat(auto-fill, minmax(280px, 1fr))`). This automatically calculates how many columns can fit on the screen and wraps them appropriately, creating a fluid grid without relying heavily on media queries.
-- **Flexbox**: Used extensively in the `Header` and overall layout to align items flexibly.
-- **Media Queries**: Specific breakpoints (e.g., `@media (max-width: 768px)`) are used to stack the `FilterSidebar` on top of the `ProductGrid` on mobile devices, ensuring the UI remains usable on smaller screens.
+On first API startup, the schema is created and the starter catalog is inserted. Existing products are not overwritten on later starts. The configured admin account is created if that email is not already registered; account roles cannot be selected at public registration.
 
-## How to Run Locally
-1. Ensure you have Node.js installed.
-2. Run `npm install` to install dependencies.
-3. Run `npm run dev` to start the development server.
+## API
 
-![image](https://github.com/PrajaKaran/E-commerce-Product-Listing-Page/blob/master/Screenshot%202026-07-05%20094623.png?raw=true)
-![image](https://github.com/PrajaKaran/E-commerce-Product-Listing-Page/blob/master/Screenshot%202026-07-05%20094633.png?raw=true)
-![image](https://github.com/PrajaKaran/E-commerce-Product-Listing-Page/blob/master/Screenshot%202026-07-05%20094640.png?raw=true)
+- `GET /api/products` — catalog
+- `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me` — accounts
+- `POST /api/products`, `PUT /api/products/:id`, `DELETE /api/products/:id` — admin product management
+- `POST /api/orders`, `GET /api/orders` — place an order and view the caller's orders (admins see all)
+- `PATCH /api/orders/:id/status` — admin order status updates
+
+Protected API calls use a bearer token. Order totals and product stock are verified and updated transactionally by the API; checkout currently records cash on delivery and does not process online payments.
+
+The database schema is in `server/schema.sql`. `.env` contains secrets and is excluded from Git. The static GitHub Pages deployment does not host this API or PostgreSQL database; deploy the API and database separately for a production deployment.

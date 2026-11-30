@@ -88,6 +88,34 @@
   justify-content: center;
 }
 
+.account-btn {
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.account-btn span {
+  max-width: 100px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.88rem;
+}
+
+.header-admin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  border-radius: 9px;
+  color: var(--accent-cyan);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.header-admin-btn:hover {
+  background: rgba(0, 240, 255, 0.08);
+}
+
 .icon-btn:hover {
   color: var(--accent-cyan);
   transform: translateY(-2px);

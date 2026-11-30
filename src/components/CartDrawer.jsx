@@ -1,7 +1,7 @@
 import { X, Plus, Minus, Trash2, ShoppingBag } from 'lucide-react';
 import './CartDrawer.css';
 
-export default function CartDrawer({ isOpen, onClose, cartItems, onUpdateQuantity, onRemoveItem }) {
+export default function CartDrawer({ isOpen, onClose, cartItems, onUpdateQuantity, onRemoveItem, onCheckout }) {
   const totalPrice = cartItems.reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
 
   if (!isOpen) return null;
@@ -82,7 +82,7 @@ export default function CartDrawer({ isOpen, onClose, cartItems, onUpdateQuantit
               <span>Total:</span>
               <span className="total-price">₹{totalPrice.toLocaleString('en-IN')}</span>
             </div>
-            <button className="checkout-btn">
+            <button className="checkout-btn" onClick={onCheckout}>
               Proceed to Checkout
             </button>
           </div>

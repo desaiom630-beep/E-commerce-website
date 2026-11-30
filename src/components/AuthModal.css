@@ -1,0 +1,149 @@
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(3, 5, 9, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.auth-panel {
+  width: min(100%, 440px);
+  position: relative;
+  padding: 2.4rem;
+  border: 1px solid var(--border-color);
+  border-radius: 22px;
+  background: #171a21;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+}
+
+.auth-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  color: var(--text-secondary);
+}
+
+.auth-eyebrow {
+  color: var(--accent-cyan);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.auth-panel h2 {
+  margin: 0.65rem 0;
+  font-size: 1.65rem;
+}
+
+.auth-subtitle,
+.auth-switch,
+.auth-email {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.auth-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.auth-form label {
+  display: grid;
+  gap: 0.45rem;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.22);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.auth-form input:focus {
+  outline: 1px solid var(--accent-cyan);
+}
+
+.auth-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.85rem;
+  border-radius: 10px;
+  background: var(--accent-gradient);
+  color: white;
+  font-weight: 700;
+}
+
+.auth-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.auth-switch {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+}
+
+.auth-switch button {
+  color: var(--accent-cyan);
+  font-weight: 600;
+}
+
+.auth-error {
+  color: #ff777e;
+  font-size: 0.88rem;
+}
+
+.auth-account {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0.5rem 0;
+}
+
+.auth-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 1.2rem;
+  border-radius: 50%;
+  background: rgba(0, 240, 255, 0.1);
+  color: var(--accent-cyan);
+}
+
+.auth-email {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.account-role {
+  margin: 0.6rem 0 1.2rem;
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--border-color);
+  border-radius: 99px;
+  color: var(--accent-cyan);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 480px) {
+  .auth-panel {
+    padding: 2rem 1.4rem;
+  }
+}
